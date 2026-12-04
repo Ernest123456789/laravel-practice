@@ -1,0 +1,108 @@
+:root {
+    color-scheme: light;
+    font-family: system-ui, sans-serif;
+    color: #242323;
+    background: #f7f4ed;
+    --ink: #242323;
+    --muted: #625b53;
+    --accent: #9f3828;
+    --line: #ded8cb;
+    --paper: #fffcf6;
+}
+
+body { margin: 0; }
+
+.site-header, main {
+    box-sizing: border-box;
+    width: min(100% - 3rem, 64rem);
+    margin-inline: auto;
+}
+
+.site-header {
+    padding-block: 1.15rem;
+    border-bottom: 1px solid var(--line);
+}
+
+.brand {
+    color: var(--accent);
+    font-size: 1.08rem;
+    font-weight: 750;
+    text-decoration: none;
+}
+
+main { padding-block: 1.5rem 2rem; }
+
+.hero, .result {
+    overflow-wrap: anywhere;
+    border: 1px solid var(--line);
+    border-top: 4px solid var(--accent);
+    border-radius: .55rem;
+    background: var(--paper);
+    padding: clamp(1.25rem, 5vw, 3rem);
+}
+
+h1 {
+    margin: 0;
+    max-width: 24ch;
+    font-family: Georgia, serif;
+    font-size: clamp(2rem, 5.2vw, 3.65rem);
+    font-weight: 500;
+    letter-spacing: -.035em;
+    line-height: 1.05;
+}
+
+p {
+    color: var(--muted);
+    line-height: 1.5;
+    margin: 1rem 0 0;
+}
+
+code { font-family: Consolas, monospace; }
+
+.examples {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+    gap: .55rem;
+    margin-top: .75rem;
+}
+
+.examples a {
+    display: block;
+    padding: .65rem .85rem;
+    border: 1px solid var(--line);
+    border-radius: .4rem;
+    background: var(--paper);
+    color: var(--ink);
+    font-weight: 650;
+    text-decoration: none;
+}
+
+.examples code {
+    display: block;
+    margin-top: .2rem;
+    color: var(--muted);
+    font-weight: 400;
+    overflow-wrap: anywhere;
+}
+
+.examples a:hover { border-color: var(--accent); }
+
+.result .address {
+    display: block;
+    color: var(--accent);
+    font-size: .95rem;
+    margin-bottom: 1rem;
+}
+
+.back {
+    display: inline-block;
+    margin-top: 1.6rem;
+    color: var(--accent);
+    text-underline-offset: .2em;
+}
+
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+@media (max-width: 36rem) {
+    .site-header, main { width: calc(100% - 1.5rem); }
+}
