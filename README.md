@@ -2,24 +2,22 @@
 
 Учебное приложение на Laravel 12. В истории Git сохранены исходный каркас, изменение приветственной страницы, добавление маршрутов через замыкания и перенос обработчиков в `PageController`.
 
-[Скачать отчёт со скриншотами (REPORT.docx)](REPORT.docx)
+[Отчёт со скриншотами (REPORT.docx)](REPORT.docx)
 
 ## Локальный запуск
 
-Требуются PHP 8.2 или новее с расширениями Laravel и Composer 2. Маршруты демонстрируют работу Blade и не обращаются к базе данных. Сборка фронтенда для этих страниц не нужна.
+Требуются PHP 8.2 или новее с расширениями Laravel и Composer 2. Для демонстрационных маршрутов достаточно PHP и Composer. Сессии и кэш хранятся в файлах.
 
 ```bash
 composer install
-```
-
-Создайте файл `.env` из `.env.example`. В PowerShell используйте `Copy-Item .env.example .env`, в Bash — `cp .env.example .env`.
-
-```bash
+php -r "file_exists('.env') || copy('.env.example', '.env');"
 php artisan key:generate
-php artisan serve
+php artisan serve --no-reload
 ```
 
-Откройте [http://127.0.0.1:8000](http://127.0.0.1:8000). Для проверки маршрутов запустите в другом терминале:
+Приложение доступно по адресу [http://127.0.0.1:8000](http://127.0.0.1:8000).
+
+## Проверка
 
 ```bash
 php artisan route:list --except-vendor
